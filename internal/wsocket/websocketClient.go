@@ -31,8 +31,9 @@ const (
     // Send pings to peer with this period. Must be less than pongWait.
     pingPeriod = (pongWait * 9) / 10
 
-    // Maximum message size allowed from peer.
-    maxMessageSize = 3448576
+    // Maximum message size allowed from peer. Home Assistant sends all states in
+    // one message, so this has to hold every entity of a large installation.
+    maxMessageSize = 64 << 20
 )
 
 var (
