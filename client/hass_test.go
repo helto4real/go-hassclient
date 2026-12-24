@@ -79,6 +79,10 @@ func TestIntegrationWebSocket(t *testing.T) {
             h.Equals(t, true, ok)
             h.Equals(t, "binary_sensor.vardagsrum_pir", entity.ID)
             h.Equals(t, "on", entity.New.State)
+            // The channel is buffered, so the last entities can still be on their way
+            for i := 0; i < 100 && atomic.LoadInt64(&fake.nrOfEntities) < 19; i++ {
+                time.Sleep(10 * time.Millisecond)
+            }
             nrOfEntities := atomic.LoadInt64(&fake.nrOfEntities)
             nrOfEvents := atomic.LoadInt64(&fake.nrOfEvents)
             h.Equals(t, int64(19), nrOfEntities)
